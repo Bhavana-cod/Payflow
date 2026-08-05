@@ -1,0 +1,17 @@
+-- Insert Users
+INSERT INTO users (username, password) VALUES ('bhavana', '1234');
+INSERT INTO users (username, password) VALUES ('rahul', 'abcd');
+
+-- Insert Account Data
+INSERT INTO account (user_id, balance, goal) VALUES (1, 5000, 10000);
+INSERT INTO account (user_id, balance, goal) VALUES (2, 3000, 8000);
+
+-- Insert Transactions
+INSERT INTO transactions (user_id, type, amount, date)
+VALUES (1, 'Deposit', 5000, '2026-03-01 10:00:00');
+
+INSERT INTO transactions (user_id, type, amount, date)
+VALUES (2, 'Deposit', 3000, '2026-03-02 11:00:00');
+
+INSERT INTO transactions (user_id, type, amount, date)
+VALUES (1, 'Withdraw', 1000, '2026-03-03 12:00:00');

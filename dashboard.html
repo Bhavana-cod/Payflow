@@ -1,0 +1,39 @@
+<h1>Dashboard</h1>
+
+<h3>Current Balance: ₹ {{ account[0] }}</h3>
+<h3>Saving Goal: ₹ {{ account[1] }}</h3>
+
+<form action="/set_goal" method="POST">
+    <input type="number" name="goal" placeholder="Set Saving Goal" required>
+    <button type="submit">Set Goal</button>
+</form>
+
+<h3>Add Money</h3>
+<form action="/add_money" method="POST">
+    <input type="number" name="amount" required>
+    <button type="submit">Deposit</button>
+</form>
+
+<h3>Withdraw Money</h3>
+<form action="/withdraw_money" method="POST">
+    <input type="number" name="amount" required>
+    <button type="submit">Withdraw</button>
+</form>
+
+<h3>Transaction History</h3>
+<table border="1">
+<tr>
+    <th>Type</th>
+    <th>Amount</th>
+    <th>Date</th>
+</tr>
+{% for t in transactions %}
+<tr>
+    <td>{{ t[0] }}</td>
+    <td>{{ t[1] }}</td>
+    <td>{{ t[2] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/logout">Logout</a>
